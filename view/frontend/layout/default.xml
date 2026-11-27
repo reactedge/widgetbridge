@@ -2,9 +2,9 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <head>
-        <script src="ReactEdge_WidgetBridge::js/reactedge-loader.js"/>
-        <script src="ReactEdge_WidgetBridge::js/signals.js"/>
-        <script src="ReactEdge_WidgetBridge::js/react-shared@19.2.8.iife.js"/>
+        <script src="ReactEdge_WidgetBridge::js/reactedge-loader.js" defer="defer"/>
+        <script src="ReactEdge_WidgetBridge::js/signals.js" defer="defer"/>
+        <script src="ReactEdge_WidgetBridge::js/react-shared@19.2.8.iife.js" defer="defer"/>
     </head>
     <body>
         <referenceContainer name="head.additional">
