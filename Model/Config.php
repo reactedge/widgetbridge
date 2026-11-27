@@ -29,8 +29,6 @@ class Config
 
     private const XML_PATH_PREFIX = 'reactedge';
 
-    public const WIDGET_USP = 'usp';
-    public const WIDGET_BANNER = 'banner';
     public const WIDGET_PRODUCT_GALLERY = 'productgallery';
     public const WIDGET_GOOGLE_REVIEWS = 'googlereviews';
     public const WIDGET_TRUSTPILOT = 'trustpilot';
@@ -41,20 +39,6 @@ class Config
     public const WIDGET_SIZE_GUIDE = 'sizeguide';
     public const WIDGET_CATEGORY_FAQ = 'categoryfaq';
     public const WIDGET_CATEGORY_FEATURED = 'categoryfeatured';
-    private const ALLOWED_WIDGETS = [
-        self::WIDGET_USP,
-        self::WIDGET_BANNER,
-        self::WIDGET_PRODUCT_GALLERY,
-        self::WIDGET_GOOGLE_REVIEWS,
-        self::WIDGET_TRUSTPILOT,
-        self::WIDGET_STOREFINDER,
-        self::WIDGET_MEGAMENU,
-        self::WIDGET_MINICART,
-        self::WIDGET_INTENTDISCOVERY,
-        self::WIDGET_SIZE_GUIDE,
-        self::WIDGET_CATEGORY_FAQ,
-        self::WIDGET_CATEGORY_FEATURED,
-    ];
 
     public function __construct(
         private ScopeConfigInterface $scopeConfig,
@@ -62,19 +46,8 @@ class Config
         private EncryptorInterface $encryptor
     ) {}
 
-    private function validateWidget(string $widgetId): void
-    {
-        if (!in_array($widgetId, self::ALLOWED_WIDGETS, true)) {
-            throw new InvalidArgumentException(
-                sprintf('Unknown ReactEdge widget "%s"', $widgetId)
-            );
-        }
-    }
-
     public function isEnabled(string $widgetId, ?string $scopeCode = null): bool
     {
-        $this->validateWidget($widgetId);
-
         return $this->scopeConfig->isSetFlag(
             sprintf('%s/%s/enabled', self::XML_PATH_PREFIX, $widgetId),
             ScopeInterface::SCOPE_STORE,
@@ -84,8 +57,6 @@ class Config
 
     public function getScriptUrl(string $widgetId, ?string $scopeCode = null): string
     {
-        $this->validateWidget($widgetId);
-
         $baseUrl = rtrim(
             (string) $this->scopeConfig->getValue(
                 sprintf('%s/%s/base_url', self::XML_PATH_PREFIX, $widgetId),

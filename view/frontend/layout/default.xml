@@ -4,6 +4,7 @@
     <head>
         <script src="ReactEdge_WidgetBridge::js/reactedge-loader.js"/>
         <script src="ReactEdge_WidgetBridge::js/signals.js"/>
+        <script src="ReactEdge_WidgetBridge::js/react-shared@19.2.8.iife.js"/>
     </head>
     <body>
         <referenceContainer name="head.additional">
